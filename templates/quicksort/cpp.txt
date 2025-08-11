@@ -1,0 +1,36 @@
+            // {{NAME}} - QuickSort - C++
+            #include <bits/stdc++.h>
+            using namespace std;
+
+            int partition(vector<int>& a, int low, int high){
+                int pivot = a[high];
+                int i = low-1;
+                for(int j=low;j<high;j++){
+                    if(a[j]<=pivot){
+                        i++;
+                        swap(a[i], a[j]);
+                    }
+                }
+                swap(a[i+1], a[high]);
+                return i+1;
+            }
+
+            void quicksort(vector<int>& a, int low, int high){
+                if(low<high){
+                    int pi = partition(a, low, high);
+                    quicksort(a, low, pi-1);
+                    quicksort(a, pi+1, high);
+                }
+            }
+
+            int main(){
+                ios::sync_with_stdio(false);
+                cin.tie(nullptr);
+                vector<int> a;
+                int x;
+                while(cin>>x) a.push_back(x);
+                quicksort(a,0,a.size()-1);
+                for(auto v:a) cout<<v<<" ";
+                cout<<"
+";
+            }

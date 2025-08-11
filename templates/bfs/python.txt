@@ -1,0 +1,28 @@
+# {{NAME}} - Breadth-First Search - Python
+from collections import deque
+
+def bfs(adj, start):
+    n = len(adj)
+    vis = [False]*n
+    order = []
+    q = deque([start])
+    vis[start]=True
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in adj[u]:
+            if not vis[v]:
+                vis[v]=True
+                q.append(v)
+    return order
+
+if __name__ == "__main__":
+    n = int(input("n nodes: "))
+    m = int(input("m edges: "))
+    adj = [[] for _ in range(n)]
+    for _ in range(m):
+        u,v = map(int, input().split())
+        adj[u].append(v)
+        adj[v].append(u)
+    start = int(input("start: "))
+    print(bfs(adj, start))
